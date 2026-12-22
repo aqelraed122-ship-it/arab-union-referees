@@ -5,39 +5,30 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>بوابة حكام الاتحاد العربي</title>
   <style>
-    :root {
-      --bg: #0f1115;
-      --card: #181b22;
-      --border: #2a2f3a;
-      --text: #f3f4f6;
-      --muted: #9ca3af;
-      --accent: #ffffff;
-    }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding: 16px; }
-    .wrap { max-width: 860px; margin: 0 auto; }
-    header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 14px; margin-bottom: 16px; }
-    h1 { margin: 0; font-size: 20px; }
-    .badge { background: #232732; border: 1px solid var(--border); padding: 5px 10px; border-radius: 999px; font-size: 12px; color: var(--muted); }
-    .box { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 14px; }
-    .row { display: flex; flex-wrap: wrap; gap: 8px; }
-    input, select, button {
-      background: #111318; color: var(--text); border: 1px solid var(--border);
-      border-radius: 8px; padding: 10px 12px; font-size: 14px;
-    }
-    input { flex: 1; min-width: 160px; }
-    button { cursor: pointer; font-weight: 600; }
-    button.primary { background: var(--accent); color: #0f1115; border-color: var(--accent); }
-    button.active { background: #374151; border-color: #6b7280; }
-    .cats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-    .rule { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 10px; }
-    .rule-top { display: flex; justify-content: space-between; gap: 8px; align-items: center; margin-bottom: 6px; }
-    .rule-title { font-weight: 700; font-size: 15px; }
-    .rule-cat { font-size: 11px; color: var(--muted); background: #232732; padding: 3px 8px; border-radius: 6px; }
-    .rule-body { font-size: 14px; line-height: 1.7; color: #e5e7eb; margin: 6px 0; }
-    .penalty { font-size: 13px; color: #d1d5db; border-top: 1px dashed var(--border); padding-top: 8px; margin-top: 8px; }
-    .hidden { display: none; }
-    .notice { font-size: 13px; color: var(--muted); margin-top: 8px; }
+    :root { --bg:#0f1115; --card:#181b22; --border:#2a2f3a; --text:#f3f4f6; --muted:#9ca3af; --accent:#ffffff; }
+    * { box-sizing:border-box; font-family:system-ui,-apple-system,sans-serif; }
+    body { margin:0; background:var(--bg); color:var(--text); padding:16px; }
+    .wrap { max-width:860px; margin:0 auto; }
+    header { display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; align-items:center; border-bottom:1px solid var(--border); padding-bottom:14px; margin-bottom:16px; }
+    h1 { margin:0; font-size:20px; }
+    .badge { background:#232732; border:1px solid var(--border); padding:5px 10px; border-radius:999px; font-size:12px; color:var(--muted); }
+    .box { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px; margin-bottom:14px; }
+    .row { display:flex; flex-wrap:wrap; gap:8px; }
+    input, select, button { background:#111318; color:var(--text); border:1px solid var(--border); border-radius:8px; padding:10px 12px; font-size:14px; }
+    input { flex:1; min-width:160px; direction:ltr; text-align:left; }
+    #searchInput { direction:rtl; text-align:right; width:100%; }
+    button { cursor:pointer; font-weight:600; }
+    button.primary { background:var(--accent); color:#0f1115; border-color:var(--accent); }
+    button.active { background:#374151; border-color:#6b7280; }
+    .cats { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+    .rule { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px; margin-bottom:10px; }
+    .rule-top { display:flex; justify-content:space-between; gap:8px; align-items:center; margin-bottom:6px; }
+    .rule-title { font-weight:700; font-size:15px; }
+    .rule-cat { font-size:11px; color:var(--muted); background:#232732; padding:3px 8px; border-radius:6px; }
+    .rule-body { font-size:14px; line-height:1.7; color:#e5e7eb; margin:6px 0; }
+    .penalty { font-size:13px; color:#d1d5db; border-top:1px dashed var(--border); padding-top:8px; margin-top:8px; }
+    .hidden { display:none; }
+    .notice { font-size:13px; color:var(--muted); margin-top:8px; }
   </style>
 </head>
 <body>
@@ -52,8 +43,8 @@
 
     <div class="box">
       <div class="row">
-        <input id="userInput" placeholder="يوزر التليغرام (مثال: @AQ_73)" />
-        <input id="pinInput" type="password" placeholder="كود الدخول PIN (اختياري للعضو)" />
+        <input id="userInput" placeholder="@AQ_73" />
+        <input id="pinInput" type="password" placeholder="PIN" />
         <button class="primary" onclick="login()">دخول</button>
         <button onclick="logout()">خروج</button>
       </div>
@@ -62,13 +53,13 @@
 
     <div id="refereePanel" class="box hidden">
       <strong>قسم الحكام</strong>
-      <div class="notice">تعيينات المباريات، رفع التقارير، وسوابق القرارات (جاهز للربط بـ Google Sheet).</div>
+      <div class="notice">تعيينات المباريات، رفع التقارير، وسوابق القرارات.</div>
     </div>
 
     <div id="adminPanel" class="box hidden">
-      <strong>لوحة الإدارة (مسؤول الحكام / النائب / اللجنة العليا)</strong>
+      <strong>لوحة الإدارة</strong>
       <div class="row" style="margin-top:10px;">
-        <input id="targetUser" placeholder="يوزر العضو المراد رفعه" />
+        <input id="targetUser" placeholder="@username" />
         <select id="targetRole">
           <option value="member">عضو</option>
           <option value="referee">حكم</option>
@@ -76,11 +67,11 @@
         </select>
         <button class="primary" onclick="promoteUser()">تحديث الرتبة محلياً</button>
       </div>
-      <div id="adminMsg" class="notice">ملاحظة: هذه الترقية محلية على المتصفح حالياً؛ الخطوة الجاية نربطها بـ Google Apps Script حتى تحفظ للجميع.</div>
+      <div id="adminMsg" class="notice"></div>
     </div>
 
     <div class="box">
-      <input id="searchInput" style="width:100%;" placeholder="ابحث برقم المادة أو كلمة (مثل: سكربت، 92، تمديد، إنذار)..." oninput="renderRules()" />
+      <input id="searchInput" placeholder="ابحث برقم المادة أو كلمة (مثل: سكربت، 92، تمديد، إنذار)..." oninput="renderRules()" />
       <div id="cats" class="cats"></div>
     </div>
 
@@ -89,4 +80,168 @@
 
   <script>
     const ACCOUNTS = {
-      "@AQ_73": { pin: "
+      "@AQ_73": { pin: "1111", role: "admin", label: "مسؤول الحكام" },
+      "@Xto_11": { pin: "2222", role: "admin", label: "نائب مسؤول الحكام" }
+    };
+
+    const EMBEDDED_RULES = [
+      { id:1, title:"طاقات 92 أو أقل", category:"سكربت ومخالفات", rule:"أي لاعب حتى وإن كان ميسي بطاقته 92 يعتبر سكربت. إذا كانت بطاقة اللاعب أعلى من 92 حتى وإن كان غير معروف لا يعتبر سكربت باستثناء اللاعب بدون وجه في الصورة.", penalty:"الاعتراض في بداية المباراة مع دليل واضح يرفق للحكم في منتصف المباراة." },
+      { id:2, title:"تغيير الأسلوب أو مدرب لا يناسب الأسلوب", category:"سكربت ومخالفات", rule:"تغيير الأسلوب أو استخدام مدرب لا يناسب الأسلوب.", penalty:"الاعتراض يكون فقط في بداية المباراة ويحتسب السكربت فقط في بداية المباراة." },
+      { id:3, title:"تبديل أماكن اللاعبين", category:"سكربت ومخالفات", rule:"تبديل أماكن اللاعبين. إذا تم تبديل أماكن اللاعبين أو تغيير أسلوب المدرب لا يعتبر سكربت.", penalty:"الاعتراض يكون فقط في بداية المباراة أي الخروج وتقديم الاعتراض مع دليل واضح للحكم في منتصف المباراة." },
+      { id:4, title:"تمديد الوقت", category:"توقيت وتمديد", rule:"من دور المجموعات إلى ربع النهائي التمديد يوم واحد. دور نصف النهائي والنهائي التمديد يومين.", penalty:"حسب الدور." },
+      { id:5, title:"حالات التمديد", category:"توقيت وتمديد", rule:"1- المواجهة حاسمة = تمدد تلقائي (في 5 ضد 5 نتيجة 2-1 و2-2 شبه حاسمة؛ في 6 ضد 6 نتيجة 2-2 و3-2 شبه حاسمة؛ غير ذلك لا يعتبر شبه حاسم). 2- اتفاق الطرفين = تمدد تلقائياً. 3- تطابق إحدى شروط التمديد.", penalty:"تمدد تلقائي للحالتين الأولى والثانية، والثالثة تتبع الشروط." },
+      { id:6, title:"شروط التمديد", category:"توقيت وتمديد", rule:"1- تواجد اللاعب المتبقي (تاكات أو محاولة اتفاق سابقة). 2- لم يتم تبديل أي لاعب من الكلان بداعي الإنذارات. 3- أن يكون الكلان خاضع لقانون تمديد القوائم إذا كان باتفاق الطرفين فقط.", penalty:"يسمح بالتمديد عند تحقق الشرط." },
+      { id:7, title:"تمديد وقت القوائم", category:"قوائم ومواعيد", rule:"نصف النهائي - النهائي 18 ساعة. المجموعات إلى ربع النهائي 14 ساعة. يطبق قانون 15 دقيقة بعد انتهاء الوقت لإرسال القوائم. يحسب الوقت من إضافة القادة للكروب ويستثنى الوقت غير الرسمي.", penalty:"الاعتراض قبل دخول المباراة وإلا تحتسب المباراة." },
+      { id:8, title:"تمديد القوائم عند تأخر الحكم والقرعة", category:"قوائم ومواعيد", rule:"إذا لم يجب الحكم ويرسل الرابط يمدد الوقت بنفس مدة انتظار القائد. 12 ساعة من نزول القرعة إذا عبر الوقت بدون إضافة أو انضمام يبدل اللاعب غير المضاف.", penalty:"تبديل اللاعب غير المضاف." },
+      { id:9, title:"مغادرة اللاعب بعد إرسال القوائم", category:"قوائم ومواعيد", rule:"يمكنه اللعب إذا اتفق. بعد إرسال القوائم ومغادرة اللاعب لمدة 6 ساعات يعتبر خاسراً ولا يمكن عودته.", penalty:"خسارة اللاعب." },
+      { id:10, title:"غياب الطرفين", category:"غياب واعتراضات", rule:"في حال غياب الطرفين بدون اتفاق يبدل الطرف الأقل محاولة للاتفاق (عمل تاك، الرد على رسائل الخصم، محاولة تحديد موعد).", penalty:"تبديل الطرف الآخر." },
+      { id:11, title:"عدم الالتزام بالاتفاق", category:"غياب واعتراضات", rule:"في حال عمل تاك والاتفاق على اللعب فوراً وطلب إنشاء روم ثم غادر أحد الأطراف ولم يقدم دليلاً واضحاً بعد عودته يبدل مباشرة. يستثنى عند اتفاق اللاعب أو القائد مع تقدير الظرف.", penalty:"تبديل مباشر." },
+      { id:12, title:"الاتفاق والتخلف 3 ساعات", category:"غياب واعتراضات", rule:"وضع تفاعل على رسالة الموعد يعتبر اتفاقاً رسمياً. في حال التخلف عن الاتفاق لمدة 3 ساعات مع تواجد الخصم الآخر يبدل اللاعب إجبارياً.", penalty:"تبديل إجباري." },
+      { id:13, title:"اتفاق آخر 3 ساعات وعدم الحضور", category:"توقيت وتمديد", rule:"لا يمكن الاتفاق على وقت آخر 3 ساعات من نهاية المواجهة؛ وفي حال الاتفاق يتحمل المتخلف مسؤولية التبديل. عند اتفاق الطرفين وعدم حضورهما يمنحهما الحكم فرصة أخيرة ثم يبدلان إذا تكرر التخلف.", penalty:"خسارة مباشرة في حال التخلف عن اتفاق القانون أعلاه، أو تبديل الطرفين." },
+      { id:14, title:"التاك الرسمي", category:"توقيت وتمديد", rule:"في حال عمل منشن وتم الرد خلال 10 دقائق لا يحتسب تاك، ويخص وقت التاك الرسمي.", penalty:"لا يحتسب تاك." },
+      { id:15, title:"تبديل الخصوم", category:"غياب واعتراضات", rule:"يسمح بتبديل الخصوم تلقائياً بدون موافقة القادة عند عدم القدرة على دخول المباراة (مشكلة ربط) أو عدم الاتفاق على موعد مناسب (تواجد أو قرعة). خارج ذلك يشترط اتفاق اللاعبين أو القادة.", penalty:"تبديل تلقائي أو اختياري حسب الحالة." },
+      { id:16, title:"احتساب التواجد", category:"توقيت وتمديد", rule:"يتم احتساب التواجد من وقت نزول القرعة إذا تم اللعب بعدها.", penalty:"يعتمد التوقيت." },
+      { id:17, title:"الخروج بدون دليل", category:"سكربت ومخالفات", rule:"في حال خروج اللاعب بدون دليل خروج أو دليل غير مقنع، المرة الأولى تحذير، الثانية يضاف هدف، الثالثة خسارة حتى وإن كان هنالك دليل.", penalty:"تحذير، ثم إضافة هدف، ثم خسارة." },
+      { id:18, title:"خروج اللاعب الخاسر والتهرب", category:"سكربت ومخالفات", rule:"خروج اللاعب بدون دليل واختفاؤه ساعتين يضاف هدف للخصم مباشرة باستثناء الاتفاق أو محاولة الاتفاق على موعد محدد. انفراد أو هجمة محققة بدليل واضح يضاف هدف مباشرة بدون تحذير.", penalty:"إضافة هدف للخصم." },
+      { id:19, title:"توضيح الخروج المتعمد والفرصة المحققة", category:"سكربت ومخالفات", rule:"الخروج المتعمد أو بلا دليل أو بدليل غير مقنع لا يضيف هدفاً ويكون تحذيراً فقط، إلا إذا تفاخر أو استفز بأنه خرج عمداً فيضاف هدف. الركنية والركلة الحرة لا تعتبر فرصة محققة. الطرد يستكمل في الكيم الجديد أو يضاف هدف حسب الاتفاق.", penalty:"تحذير أو إضافة هدف مباشر." },
+      { id:20, title:"شروط الدليل في المرة الثانية وتوقف الإنترنت", category:"اعتراضات", rule:"وضوح سوء الإنترنت بأكثر من لقطة، مدة لا تقل عن 30 ثانية، وتنزيل الإشعارات. عند توقف اللعبة نهائياً بسبب الإنترنت أو تعذر التحكم لا يحتسب الهدف للخصم.", penalty:"عدم احتساب الهدف." },
+      { id:21, title:"الوقت الإضافي والاتفاق على وقت", category:"توقيت وتمديد", rule:"عند الخروج يضاف الوقت المتبقي والإضافي ثابت 3 دقائق. عند الاتفاق على وقت معين أي هدف يعبر الوقت لا يحتسب باستثناء هجمة وصلت الخط الأحمر لتضييع الوقت.", penalty:"عدم احتساب الهدف العابر للوقت." },
+      { id:22, title:"الاستثناءات التي لا تسقط بالاتفاق", category:"عقوبات وإنذارات", rule:"عند الاتفاق تسقط أغلب القوانين باستثناء: 1- قوانين الحظر. 2- دليل الخروج. 3- التبديل الإضافي وآخر ساعتين. 4- العقود وقانون 24 ساعة. 5- عدم الاتفاق على موعد. 6- تضييع الوقت والسكربت. 7- التصوير والاعتراض عليه. 8- الحسابات الاحتيالية.", penalty:"رفض الاتفاق وعدم اعتماده، واستبدال القائد إذا اعترض على حالة متفق عليها مسبقاً." },
+      { id:23, title:"الاعتراض على إعدادات الروم والأسهم", category:"اعتراضات", rule:"الاعتراض على إعدادات الروم حصراً قبل بدء المباراة. الأسهم حمراء أو هابطة مع اعتراض قبل البداية يبدل اللاعب إجبارياً. الأسهم متوسطة بدون تغيير إعدادات تعاد المباراة بشرط الاعتراض قبل البداية.", penalty:"تبديل إجباري أو إعادة مباراة." },
+      { id:24, title:"الاعتراض بعد المباراة ومهلة 12 ساعة", category:"اعتراضات", rule:"الاعتراض العام قبل المباراة وبعدها يسقط الحق باستثناء: عقد اللاعب، الرقم التسلسلي، 3 إنذارات بعد المباراة، الكفر، الطائفية، السب المباشر بعد الإكمال، الحسابات الاحتيالية. يسقط الاعتراض على قرار الحكم بعد 12 ساعة.", penalty:"سقوط حق الاعتراض." },
+      { id:25, title:"التبديل آخر ساعتين", category:"قوائم ومواعيد", rule:"التبديل آخر ساعتين ممنوع باستثناء اعتراض الخصم على حالة تستوجب التبديل.", penalty:"رفض التبديل." },
+      { id:26, title:"منع التاك قبل الموعد ولعب مباراتين والنشر الوهمي", category:"عقوبات وإنذارات", "rule":"يمنع عمل تاك للخصم أو غيره قبل الوقت المتفق عليه إلا بموافقة القائد. يمنع لعب مباراتين أو تسجيل نتيجة مجمعة كأنها مباراة واحدة.", penalty:"إنذار على كل تاك، حظر أسبوع عند لعب مباراتين، وحظر بسبب النشر الوهمي." },
+      { id:27, title:"مناقشة الحكم والاعتراض على حالة", category:"اعتراضات", rule:"يسمح للاعب بمناقشة الحكم أو طلب توضيح ولا يعتبر اعتراضاً، لكن يمنع الاعتراض على حالة بشرط غياب القائد.", penalty:"تنبيه ثم إنذار، أو إنذار مباشر بوجود القائد." },
+      { id:28, title:"منع جدولة القوائم والتاكات", category:"قوائم ومواعيد", rule:"يمنع جدولة القوائم نهائياً وأي قائمة مجدولة بدون منشن للحكم لا تحتسب مرسلة. يمنع جدولة التاكات نهائياً.", penalty:"عدم احتساب القائمة أو استبدال اللاعب فوراً." },
+      { id:29, title:"المنشن للحكم ومهلة 30 دقيقة", category:"قوائم ومواعيد", rule:"بعد إرسال القائمة أو التبديل أو الحاسم يجب عمل منشن للحكم وتثبت ولا تعدل. إذا تأخر المنشن أكثر من 30 دقيقة لا يصح الإجراء إلا إذا دخلوا المباراة.", penalty:"عدم صحة الإجراء ومعاقبة القائد المتعمد." },
+      { id:30, title:"وقت التصوير", category:"اعتراضات", rule:"وقت التصوير في البداية وإرساله في أي وقت؛ ويسمح بالتصوير في البداية والنهاية بشرط ظهور رقم الروم.", penalty:"عدم اعتماد التصوير المخالف." },
+      { id:31, title:"منع الحسابات الاحتيالية", category:"عقوبات وإنذارات", rule:"منع الحسابات الاحتيالية من اللعب والقيادة في الفرديات والمواجهات.", penalty:"استبدال إذا لم يلعب، وخسارة حتى لو فاز إذا لعب." },
+      { id:32, title:"الاستفزاز والتنمر والإساءة والخاص والإنذارات", category:"عقوبات وإنذارات", rule:"يمنع الاستفزاز، التنمر، إرسال أشياء خارجة بإلحاح، الإساءة للكلان، الدعاء، والسب في الخاص. يلغى نظام التنبيهات ويعتمد نظام الإنذارات.", penalty:"استبدال، إنذار، طرد، أو حظر مباشر عند سب الأهل أو الإساءة للمذهب." },
+      { id:33, title:"حظر الشخص وهو قائد ولاعب داخل المواجهة", category:"عقوبات وإنذارات", rule:"إذا حظر الشخص وهو قائد ولاعب قبل المباراة أو التبديل يجرى روليت بتصوير دليل. بعد المباراة بـ 30 دقيقة يعتبر قائداً ولا حاجة للروليت.", penalty:"حظر من القيادة أو اللعب وفق الروليت." },
+      { id:34, title:"الاعتراض على عقد بعد المباراة", category:"اعتراضات", rule:"الخيار بيد الخصم إما الاعتراض أو استكمال المواجهة إذا كان فائزاً.", penalty:"سحب النقطة وتبديل اللاعب عند الاعتراض." },
+      { id:35, title:"وقت المواجهات والتوقيت الرسمي والحاسم", category:"توقيت وتمديد", rule:"المجموعات حتى نصف النهائي 48 ساعة. النهائي والدوري الرسمي 72 ساعة. التوقيت الرسمي 9 صباحاً إلى 1:59 صباحاً. تحديد الحاسم 12 ساعة ووقته 24 ساعة مع تمديد 24 ساعة.", penalty:"عدم احتساب التاكات في غير الرسمي إلا بالاتفاق." },
+      { id: 36, title:"الرد على المنشن خلال 10 دقائق دون موعد", category:"غياب واعتراضات", rule:"إذا رد اللاعب بأقل من 10 دقائق دون إعطاء موعد أو للتهرب يحتسب المنشن.", penalty:"تحذير بمدة يحددها الحكم ثم تبديل مباشر." },
+      { id:37, title:"خروج اللاعب الخاسر ومهلة ساعتين", category:"سكربت ومخالفات", rule:"إعطاؤه مهلة ساعتين للعب؛ الاستثناء إجباري إذا كان الفارق هدفاً والدقيقة لا تزيد عن 80. التعادل يحتاج اتفاقاً.", penalty:"إضافة هدف واحتساب المباراة." },
+      { id:38, title:"مدة الاعتراض على قائمة أو حاسم أو تبديل بدون تاك", category:"اعتراضات", rule:"مدة الاعتراض على قائمة أو منشن حاسم أو تبديل بدون تاك للحكم 10 ساعات فقط.", penalty:"سقوط حق الاعتراض." },
+      { id:39, title:"إضافة لاعب خارج القائمة كبديل", category:"قوائم ومواعيد", rule:"إذا لعب المواجهة تحتسب ويتحمل القائد المسؤولية ويجري الحكم روليت. إذا لم يلعب وتم الاعتراض يبدل مباشرة.", penalty:"روليت أو تبديل مباشر مع إنذار القائد." },
+      { id: 40, title:"الاعتراض غير الصحيح أو الكاذب", category:"اعتراضات", rule:"يمنع الاعتراض على حالة لا شبهة فيها أو اعتراض كاذب.", penalty:"إنذار مباشر للقائد." },
+      { id:41, title:"تنزيل القوائم أو الحاسم ومنع الجدولة", category:"قوائم ومواعيد", rule:"لمنع الجدولة يجب عمل منشن بالرد على القائمة أو الحاسم وليس داخل الكليشة، والاعتراض بعد المباراة ممنوع.", penalty:"عدم اعتماد الجدولة." },
+      { id:42, title:"القوائم والحاسم في الوقت غير الرسمي", category:"توقيت وتمديد", rule:"الوقت الرسمي يشمل فقط التاكات والتواجد ومحاولة الاتفاق. في الوقت غير الرسمي مسموح القوائم والتبديل والحاسم والاعتراض.", penalty:"عدم احتساب المستثنيات ضمن الرسمي." },
+      { id:43, title:"تبديلات القادة وتعيين القائد", category:"قوائم ومواعيد", rule:"لكل قائد بديل واحد (الأساسي والمساعد). تعيين القائد يتطلب تاكاً بالرد للحكم والاعتراض أول 6 ساعات.", penalty:"عدم احتساب التبديل؛ إنذار وإلغاء أو خسارة مباشرة." },
+      { id:44, title:"قانون القادة وتبديل القائد السابق", category:"قوائم ومواعيد", rule:"إذا كان ضمن العقود دون تعيين مدة الاعتراض 6 ساعات رسمية؛ وإن كان خارج العقود ففي أي وقت.", penalty:"إلغاء الإجراء وقد يعرض للحظر." },
+      { id:45, title:"توضيح تضييع الوقت", category:"سكربت ومخالفات", rule:"المنطقة المحددة، تأخر 30 ثانية، ثرو عالٍ متكرر، أو ترك الكرة بيد الحارس. إذا تجاوز التقطيع 5 دقائق تطبق العقوبة مع إظهار الإشعارات.", penalty:"إعادة المباراة واستبدال اللاعب عند التكرار." },
+      { id:46, title:"قانون اللاعبين والتبديل الإضافي وإثبات النتيجة", category:"قوائم ومواعيد", rule:"مهلة تبديل اللاعب 6 ساعات رسمية. تبديل إضافي رابع في 6 ضد 6 فقط ومنع التبديل آخر ساعتين. إثبات النتيجة والوقت مع الإشعارات.", penalty:"خسارة، إلغاء، أو حظر أسبوع حسب الحالة." },
+      { id:47, title:"الإنذارات والفرص وعدد اللاعبين والحاسم والطائفية والتواجد والتمويه", category:"عقوبات وإنذارات", rule:"3 إنذارات، الفرص شبه المحققة والمحققة، عدد اللاعبين 5/5 أو 6/6، الحاسم من القائمة والعقود، الطائفية، التواجد بعد القرعة، التمويه على يوزر الحكم، والمدة بين التاكات ساعة.", penalty:"إنذار، طرد، أو حظر حسب المخالفة." }
+    ];
+
+    let rules = [];
+    let activeCat = "الكل";
+
+    function normUser(v) {
+      v = v.trim();
+      if (!v) return "";
+      return v.startsWith("@") ? v : "@" + v;
+    }
+
+    async function loadData() {
+      try {
+        const res = await fetch("./data.json?v=" + Date.now(), { cache: "no-store" });
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data) && data.length) {
+            rules = data;
+          } else {
+            rules = EMBEDDED_RULES;
+          }
+        } else {
+          rules = EMBEDDED_RULES;
+        }
+      } catch {
+        rules = EMBEDDED_RULES;
+      }
+      renderCats();
+      renderRules();
+    }
+
+    function applyRole(role, label) {
+      document.getElementById("roleBadge").textContent = `الرتبة: ${label}`;
+      document.getElementById("refereePanel").classList.toggle("hidden", role === "member");
+      document.getElementById("adminPanel").classList.toggle("hidden", role !== "admin");
+    }
+
+    function login() {
+      const u = normUser(document.getElementById("userInput").value);
+      const p = document.getElementById("pinInput").value.trim();
+      const savedRoles = JSON.parse(localStorage.getItem("union_roles") || "{}");
+      const msg = document.getElementById("loginMsg");
+
+      if (ACCOUNTS[u] && ACCOUNTS[u].pin === p) {
+        applyRole(ACCOUNTS[u].role, ACCOUNTS[u].label);
+        msg.textContent = `تم الدخول كـ ${ACCOUNTS[u].label}.`;
+        return;
+      }
+      if (savedRoles[u]) {
+        const r = savedRoles[u];
+        applyRole(r, r === "referee" ? "حكم" : r === "admin" ? "إدارة" : "عضو");
+        msg.textContent = `تم الدخول بالرتبة المسجلة لـ ${u}.`;
+        return;
+      }
+      applyRole("member", "عضو");
+      msg.textContent = u ? `تم الدخول كعضو (${u}).` : "تم الدخول كعضو.";
+    }
+
+    function logout() {
+      document.getElementById("userInput").value = "";
+      document.getElementById("pinInput").value = "";
+      applyRole("member", "عضو");
+      document.getElementById("loginMsg").textContent = "تم تسجيل الخروج.";
+    }
+
+    function promoteUser() {
+      const u = normUser(document.getElementById("targetUser").value);
+      const r = document.getElementById("targetRole").value;
+      if (!u) return;
+      const savedRoles = JSON.parse(localStorage.getItem("union_roles") || "{}");
+      savedRoles[u] = r;
+      localStorage.setItem("union_roles", JSON.stringify(savedRoles));
+      document.getElementById("adminMsg").textContent = `تم تحديث ${u} إلى ${r} (محلياً).`;
+    }
+
+    function renderCats() {
+      const cats = ["الكل", ...new Set(rules.map(r => r.category))];
+      const el = document.getElementById("cats");
+      el.innerHTML = "";
+      cats.forEach(c => {
+        const b = document.createElement("button");
+        b.textContent = c;
+        b.className = c === activeCat ? "active" : "";
+        b.onclick = () => { activeCat = c; renderCats(); renderRules(); };
+        el.appendChild(b);
+      });
+    }
+
+    function renderRules() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const list = document.getElementById("rulesList");
+      const filtered = rules.filter(r => {
+        const catOk = activeCat === "الكل" || r.category === activeCat;
+        const text = `${r.id} ${r.title} ${r.rule} ${r.penalty}`.toLowerCase();
+        return catOk && (!q || text.includes(q));
+      });
+
+      list.innerHTML = filtered.map(r => `
+        <div class="rule">
+          <div class="rule-top">
+            <div class="rule-title">${r.id}. ${r.title}</div>
+            <div class="rule-cat">${r.category}</div>
+          </div>
+          <div class="rule-body">${r.rule}</div>
+          <div class="penalty"><strong>العقوبة / الإجراء:</strong> ${r.penalty}</div>
+        </div>
+      `).join("") || `<div class="box">ماكو نتائج مطابقة.</div>`;
+    }
+
+    loadData();
+  </script>
+</body>
+</html>
